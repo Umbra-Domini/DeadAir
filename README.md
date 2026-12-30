@@ -13,9 +13,9 @@ Each radio (I call it a node) is an ESP32-S3 board with a GPS module. It makes i
 
 With it I can send messages and photos, see where the other node is, and get a route there on a map that is stored on the node.
 
-## Chat
+## Messaging
 
-<p align="center"><img src="docs/chat.png" alt="Encrypted chat with read ticks and a photo" width="320"></p>
+<p align="center"><img src="docs/messaging.png" alt="Chat with photos, and the list of themes" width="100%"></p>
 
 Messages go from the phone to its node over Wi-Fi, then to the other node by radio. The other node replies to confirm it got the message. If no reply comes, the message is sent again up to 3 times before it is marked as failed.
 
@@ -24,9 +24,11 @@ Messages go from the phone to its node over Wi-Fi, then to the other node by rad
 - The last 50 messages are saved on each node
 - Small photos are split into pieces and sent one at a time
 
-## Map and routes
+There are five colour themes. One is light, for reading outside in the sun.
 
-<p align="center"><img src="docs/map.png" alt="Offline map with a route between two nodes" width="320"></p>
+## Maps and navigation
+
+<p align="center"><img src="docs/maps.png" alt="Route on the offline map, search results and saved spots" width="100%"></p>
 
 The map covers Surrey and Langley and comes from OpenStreetMap. It is downloaded once with a Python script and copied to the node. The phone draws it and works out the route itself using A* search.
 
@@ -36,37 +38,25 @@ The map covers Surrey and Langley and comes from OpenStreetMap. It is downloaded
 
 The positions in these map screenshots are made up, so they do not show where I am.
 
-## Search
-
-<p align="center"><img src="docs/search.png" alt="Search results for Glenwood" width="320"></p>
+### Search
 
 I can search for streets, schools, malls, gas stations and other places without internet. Each result shows what it is and how far away it is. Tapping one shows the route. House numbers are not included.
 
-## Saved spots
-
-<p align="center"><img src="docs/spots.png" alt="Two saved spots with route and delete buttons" width="320"></p>
+### Saved spots
 
 I can save up to five places, such as a parked car or a campsite. A spot can be where I am standing, or any point I press and hold on the map. Spots are stored on the phone that saved them.
 
-## Privacy and radio settings
+## Radio and privacy
 
-<p align="center"><img src="docs/settings.png" alt="Radio power and passphrase settings" width="320"></p>
+<p align="center"><img src="docs/radio.png" alt="Encryption settings and the range test" width="100%"></p>
 
 If both nodes have the same passphrase, everything sent between them is encrypted with AES-128-GCM. The nodes store a key made from the passphrase, not the passphrase itself. I can also pick the channel and how strong the radio signal is.
 
 This has not been reviewed by a security expert. It uses a fixed salt and does not protect against recorded messages being sent again.
 
-## Range test
-
-<p align="center"><img src="docs/range.png" alt="Range test showing a strong signal and no loss" width="320"></p>
+### Range test
 
 The range test sends 30 messages, one each second, and shows the signal strength and how many were lost. It helps find how far apart the nodes can be.
-
-## Themes
-
-<p align="center"><img src="docs/themes.png" alt="List of five colour themes" width="320"></p>
-
-There are five colour themes. One is light, for reading outside in the sun.
 
 ## Parts
 
@@ -136,8 +126,6 @@ The two boards need no wires between them. They talk using ESP-NOW, which runs o
 ## Built with
 
 The node code is C++ using the Arduino framework. The web app is plain HTML, CSS and JavaScript. The main libraries are [ESPAsyncWebServer](https://github.com/ESP32Async/ESPAsyncWebServer), [ArduinoJson](https://arduinojson.org/), [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) and [RadioLib](https://github.com/jgromes/RadioLib).
-
-I built DeadAir with help from Claude, an AI assistant.
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the Open Database License.
 
