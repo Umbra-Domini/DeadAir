@@ -103,30 +103,78 @@ The two boards need no wires between them. They talk using ESP-NOW, which runs o
 
 ## Building it
 
-1. Install [PlatformIO](https://platformio.org/) and download the code:
-   ```
-   git clone https://github.com/Umbra-Domini/deadair.git
-   cd deadair
-   ```
-2. Copy `firmware/src/secrets.example.h` to `firmware/src/secrets.h` and set your own Wi-Fi password.
-3. Download the map. This step needs internet. To use a different area, change `BOX` in `tools/map_download.py`.
-   ```
-   python3 tools/map_download.py
-   ```
-4. Plug in the first board and upload the app and the code:
-   ```
-   sh firmware/copy_web.sh
-   cd firmware
-   pio run -e nodeA -t uploadfs
-   pio run -e nodeA -t upload
-   ```
-5. Plug in the second board and run both `pio` commands again with `nodeB`.
-6. On your phone, join the `DeadAir-A` or `DeadAir-B` Wi-Fi and open `http://192.168.4.1`.
+### What you need
+
+- The parts listed above (LoRa is not needed)
+- A computer with [PlatformIO](https://platformio.org/), Python 3 and Git
+- Internet for the first setup
+
+### 1. Get the code
+
+```
+git clone https://github.com/Umbra-Domini/deadair.git
+cd deadair
+```
+
+### 2. Set a Wi-Fi password
+
+```
+cp firmware/src/secrets.example.h firmware/src/secrets.h
+```
+
+Open `firmware/src/secrets.h` and replace the example with your own password of at least 8 characters. Git ignores this file, so it stays on your computer.
+
+### 3. Download the map
+
+```
+python3 tools/map_download.py
+```
+
+To map a different area, change `BOX` in `tools/map_download.py` before running it.
+
+### 4. Upload to both boards
+
+Plug in the first board and run:
+
+```
+sh firmware/copy_web.sh
+cd firmware
+pio run -e nodeA -t uploadfs
+pio run -e nodeA -t upload
+```
+
+Unplug it, plug in the second board and run:
+
+```
+pio run -e nodeB -t uploadfs
+pio run -e nodeB -t upload
+```
+
+Running `uploadfs` again later clears the saved chat history on that board.
+
+### 5. Connect your phones
+
+| Phone | Join this Wi-Fi | Then open |
+|---|---|---|
+| First | `DeadAir-A` | `http://192.168.4.1` |
+| Second | `DeadAir-B` | `http://192.168.4.1` |
+
+Use the password from step 2. The Wi-Fi has no internet, so if your phone asks, choose to stay connected.
 
 ## Built with
 
-The node code is C++ using the Arduino framework. The web app is plain HTML, CSS and JavaScript. The main libraries are [ESPAsyncWebServer](https://github.com/ESP32Async/ESPAsyncWebServer), [ArduinoJson](https://arduinojson.org/), [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) and [RadioLib](https://github.com/jgromes/RadioLib).
+| Part | Tools |
+|---|---|
+| Node code | C++ with the Arduino framework |
+| Web app | Plain HTML, CSS and JavaScript |
+| Web server | [ESPAsyncWebServer](https://github.com/ESP32Async/ESPAsyncWebServer) |
+| Messages | [ArduinoJson](https://arduinojson.org/) |
+| GPS | [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) |
+| Radio | ESP-NOW, with [RadioLib](https://github.com/jgromes/RadioLib) for LoRa |
 
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the Open Database License.
+## Credits and license
+
+- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the Open Database License
+- Code released under the [MIT License](LICENSE)
 
 Found a problem? [Open an issue](https://github.com/Umbra-Domini/deadair/issues).
