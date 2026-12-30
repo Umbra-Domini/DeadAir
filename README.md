@@ -4,9 +4,23 @@ Off-grid chat and navigation on two ESP32-S3 boards. No SIM card, cell towers or
 
 Each node makes its own Wi-Fi network and serves a web app to a phone. The two nodes talk to each other by radio using ESP-NOW.
 
-![DeadAir map screen with simulated GPS positions](docs/map.png)
+## Screenshots
 
-*Map screen with simulated positions.*
+<table>
+<tr>
+<td width="25%"><img src="docs/chat.png" alt="Encrypted chat"></td>
+<td width="25%"><img src="docs/map.png" alt="Offline map and routing"></td>
+<td width="25%"><img src="docs/search.png" alt="Offline search"></td>
+<td width="25%"><img src="docs/spots.png" alt="Saved spots"></td>
+</tr>
+<tr>
+<td width="25%"><img src="docs/settings.png" alt="Radio and security"></td>
+<td width="25%"><img src="docs/range.png" alt="Range test"></td>
+<td width="25%"><img src="docs/themes.png" alt="Themes"></td>
+</tr>
+</table>
+
+*Map screens use simulated positions.*
 
 ## Features
 
@@ -27,11 +41,33 @@ Phone  <-- Wi-Fi + WebSocket -->  Node A  <-- ESP-NOW -->  Node B  <-- Wi-Fi + W
 | Part | Used |
 |---|---|
 | Boards | 2 x ESP32-S3 N16R8 |
-| GPS | NEO-6M, 9600 baud (GPS TX to GPIO 18, RX to GPIO 17, 3V3 and GND) |
+| GPS | NEO-6M, 9600 baud |
 | Firmware | C++, Arduino framework, PlatformIO |
 | Web app | Plain HTML, CSS and JavaScript, stored on the board (LittleFS) |
 | Map | OpenStreetMap data, packed by a Python script |
 | Routing | A* search in the browser |
+
+## Parts
+
+| Qty | Part | Notes |
+|---|---|---|
+| 2 | ESP32-S3 N16R8 development board | 16 MB flash, 8 MB PSRAM |
+| 2 | NEO-6M GPS module with antenna | Needs a view of the sky |
+| 8 | Jumper wires | 4 per node |
+| 2 | USB data cables | Power and flashing |
+
+## Wiring
+
+Both nodes are wired the same way. ESP-NOW uses the board's built-in radio, so it needs no wiring.
+
+| NEO-6M pin | ESP32-S3 pin |
+|---|---|
+| VCC | 3V3 |
+| GND | GND |
+| TX | GPIO 18 |
+| RX | GPIO 17 |
+
+Unplug USB before changing wires, and go by the labels printed on your board.
 
 ## Build it
 
