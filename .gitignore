@@ -1,0 +1,15 @@
+# never publish passwords
+firmware/src/secrets.h
+
+# build output and copies
+firmware/.pio/
+firmware/data/
+__pycache__/
+
+# large map files, rebuilt with tools/map_download.py
+maps/
+
+# local snapshots and zips
+snapshots/
+*.zip
+.DS_Store
